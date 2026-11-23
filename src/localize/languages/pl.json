@@ -1,0 +1,54 @@
+{
+  "card": {
+    "missing_entity": "Skonfiguruj encję media_player",
+    "entity_not_found": "Nie znaleziono encji",
+    "aria_label": "Wizualizator fali multimedialnej",
+    "idle": "Bezczynny",
+    "tts": "Mówi (TTS)",
+    "media": "Odtwarzanie multimediów"
+  },
+  "editor": {
+    "entity": "Encja odtwarzacza multimediów",
+    "mode": "Tryb fali",
+    "media_style": "Styl odtwarzania multimediów",
+    "idle_behavior": "Wygląd w spoczynku",
+    "tts_entity": "Pomocnicza encja TTS (opcjonalnie)",
+    "tts_keywords": "Własne słowa kluczowe TTS (oddzielone przecinkiem)",
+    "show_tts_subtitle": "Pokaż napisy TTS",
+    "tts_subtitle_entity": "Encja napisów TTS (opcjonalnie)",
+    "tts_subtitle_attribute": "Atrybut napisów TTS (opcjonalnie)",
+    "media_color": "Kolor fali multimediów (CSS)",
+    "volume_reactive": "Skaluj amplitudę głośnością",
+    "transparent": "Przezroczyste tło (bez ramki)",
+    "fps_limit": "Limit klatek (tryb eko dla paneli)",
+    "tap_action": "Akcja po dotknięciu",
+    "options": {
+      "mode": {
+        "auto": "Automatycznie (Głos TTS i media)",
+        "tts": "Zawsze fala głosowa TTS",
+        "media": "Zawsze fala multimedialna"
+      },
+      "media_style": {
+        "sine": "Klasyczna fala sinusoidalna",
+        "harmonic": "Płynna fala harmoniczna",
+        "bars": "Minimalistyczne słupki",
+        "pulse": "Rytmiczny puls"
+      },
+      "idle_behavior": {
+        "flat": "Subtelna płaska linia",
+        "dim": "Przyciemniona cienka linia",
+        "hidden": "Ukryta (ochrona OLED przed wypalaniem)"
+      },
+      "fps_limit": {
+        "60": "60 FPS (Płynnie)",
+        "30": "30 FPS (Eko dla paneli ściennych)"
+      },
+      "tap_action": {
+        "more-info": "Otwórz szczegóły encji",
+        "play-pause": "Odtwórz / Pauza",
+        "stop": "Zatrzymaj odtwarzanie",
+        "none": "Brak"
+      }
+    }
+  }
+}

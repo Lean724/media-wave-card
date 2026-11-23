@@ -1,0 +1,35 @@
+{
+  "name": "media-wave-card",
+  "version": "1.0.0",
+  "description": "Minimalist Lovelace wave visualizer card for Home Assistant media players and TTS announcements, optimized for wallpanels.",
+  "main": "dist/media-wave-card.js",
+  "scripts": {
+    "build": "rollup -c",
+    "typecheck": "tsc --noEmit",
+    "test": "node tests/verify.mjs"
+  },
+  "keywords": [
+    "home-assistant",
+    "lovelace",
+    "custom-card",
+    "media-player",
+    "tts",
+    "waveform",
+    "wallpanel",
+    "hacs"
+  ],
+  "author": "Lean724",
+  "license": "MIT",
+  "dependencies": {
+    "lit": "^3.1.2"
+  },
+  "devDependencies": {
+    "@rollup/plugin-json": "^6.1.0",
+    "@rollup/plugin-node-resolve": "^15.2.3",
+    "@rollup/plugin-terser": "^0.4.4",
+    "@rollup/plugin-typescript": "^11.1.6",
+    "rollup": "^4.14.0",
+    "tslib": "^2.6.2",
+    "typescript": "^5.4.3"
+  }
+}

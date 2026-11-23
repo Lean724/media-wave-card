@@ -1,0 +1,54 @@
+{
+  "card": {
+    "missing_entity": "Configureer een media_player-entiteit",
+    "entity_not_found": "Entiteit niet gevonden",
+    "aria_label": "Mediagolf-visualizer",
+    "idle": "Inactief",
+    "tts": "Spreekt (TTS)",
+    "media": "Media afspelen"
+  },
+  "editor": {
+    "entity": "Mediaspeler-entiteit",
+    "mode": "Golfmodus",
+    "media_style": "Stijl voor mediaweergave",
+    "idle_behavior": "Weergave in ruststand",
+    "tts_entity": "TTS-hulpentiteit (optioneel)",
+    "tts_keywords": "Aangepaste TTS-trefwoorden (kommagescheiden)",
+    "show_tts_subtitle": "TTS-ondertitel tonen",
+    "tts_subtitle_entity": "TTS-ondertitelentiteit (optioneel)",
+    "tts_subtitle_attribute": "TTS-ondertitelattribuut (optioneel)",
+    "media_color": "Kleur van mediagolf (CSS)",
+    "volume_reactive": "Amplitude schalen met volume",
+    "transparent": "Transparante achtergrond (zonder rand)",
+    "fps_limit": "Beeldsnelheidslimiet (wallpanel-eco)",
+    "tap_action": "Tikactie",
+    "options": {
+      "mode": {
+        "auto": "Automatisch (TTS-stem vs. media)",
+        "tts": "Altijd TTS-stemgolf",
+        "media": "Altijd mediagolf"
+      },
+      "media_style": {
+        "sine": "Klassieke sinusgolf",
+        "harmonic": "Harmonische golf",
+        "bars": "Minimalistische balken",
+        "pulse": "Ritmische puls"
+      },
+      "idle_behavior": {
+        "flat": "Subtiele vlakke lijn",
+        "dim": "Gedimde dunne lijn",
+        "hidden": "Verborgen (OLED-inbrandbescherming)"
+      },
+      "fps_limit": {
+        "60": "60 FPS (Vloeiend)",
+        "30": "30 FPS (Eco voor wandpanelen)"
+      },
+      "tap_action": {
+        "more-info": "Entiteitsdetails openen",
+        "play-pause": "Afspelen / Pauzeren",
+        "stop": "Afspelen stoppen",
+        "none": "Geen"
+      }
+    }
+  }
+}

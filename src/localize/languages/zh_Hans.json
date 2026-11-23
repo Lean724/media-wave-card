@@ -1,0 +1,54 @@
+{
+  "card": {
+    "missing_entity": "请配置 media_player 实体",
+    "entity_not_found": "未找到实体",
+    "aria_label": "媒体波形可视化器",
+    "idle": "空闲",
+    "tts": "语音播报 (TTS)",
+    "media": "正在播放媒体"
+  },
+  "editor": {
+    "entity": "媒体播放器实体",
+    "mode": "波形模式",
+    "media_style": "媒体播放样式",
+    "idle_behavior": "空闲外观",
+    "tts_entity": "TTS 辅助实体（可选）",
+    "tts_keywords": "自定义 TTS 关键词（逗号分隔）",
+    "show_tts_subtitle": "显示 TTS 字幕",
+    "tts_subtitle_entity": "TTS 字幕实体（可选）",
+    "tts_subtitle_attribute": "TTS 字幕属性（可选）",
+    "media_color": "媒体波形颜色 (CSS)",
+    "volume_reactive": "随音量调整振幅",
+    "transparent": "透明背景（无边框）",
+    "fps_limit": "帧率限制（壁挂面板省电）",
+    "tap_action": "点击动作",
+    "options": {
+      "mode": {
+        "auto": "自动（TTS 语音与媒体）",
+        "tts": "始终为 TTS 语音波形",
+        "media": "始终为媒体波形"
+      },
+      "media_style": {
+        "sine": "经典正弦波",
+        "harmonic": "谐波流动",
+        "bars": "极简频谱柱",
+        "pulse": "节奏脉冲"
+      },
+      "idle_behavior": {
+        "flat": "柔和水平线",
+        "dim": "暗淡细线",
+        "hidden": "隐藏（防止 OLED 烧屏）"
+      },
+      "fps_limit": {
+        "60": "60 FPS（流畅）",
+        "30": "30 FPS（壁挂面板省电）"
+      },
+      "tap_action": {
+        "more-info": "打开实体详情",
+        "play-pause": "播放 / 暂停",
+        "stop": "停止播放",
+        "none": "无"
+      }
+    }
+  }
+}
