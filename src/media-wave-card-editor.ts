@@ -2,6 +2,7 @@ import { LitElement, html, css, TemplateResult } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import { HomeAssistant, MediaWaveCardConfig } from './types';
 import { localize } from './localize/localize';
+import { normalizeLegacyTapAction } from './action-gesture-controller';
 
 @customElement('media-wave-card-editor')
 export class MediaWaveCardEditor extends LitElement {
@@ -41,8 +42,10 @@ export class MediaWaveCardEditor extends LitElement {
       volume_reactive: true,
       transparent: false,
       show_tts_subtitle: Boolean(this._config.tts_subtitle_entity),
-      tap_action: 'more-info',
       ...this._config,
+      tap_action: normalizeLegacyTapAction(this._config.tap_action, this._config.entity),
+      double_tap_action: this._config.double_tap_action ?? { action: 'none' },
+      hold_action: this._config.hold_action ?? { action: 'none' },
       fps_limit: String(Number(this._config.fps_limit) === 30 ? 30 : 60)
     };
   }
@@ -176,14 +179,26 @@ export class MediaWaveCardEditor extends LitElement {
         name: 'tap_action',
         label: this._t('editor.tap_action'),
         selector: {
-          select: {
-            mode: 'dropdown',
-            options: [
-              { value: 'more-info', label: this._t('editor.options.tap_action.more-info') },
-              { value: 'play-pause', label: this._t('editor.options.tap_action.play-pause') },
-              { value: 'stop', label: this._t('editor.options.tap_action.stop') },
-              { value: 'none', label: this._t('editor.options.tap_action.none') }
-            ]
+          ui_action: {
+            default_action: 'more-info'
+          }
+        }
+      },
+      {
+        name: 'double_tap_action',
+        label: this._t('editor.double_tap_action'),
+        selector: {
+          ui_action: {
+            default_action: 'none'
+          }
+        }
+      },
+      {
+        name: 'hold_action',
+        label: this._t('editor.hold_action'),
+        selector: {
+          ui_action: {
+            default_action: 'none'
           }
         }
       }

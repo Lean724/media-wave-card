@@ -1,54 +1,56 @@
 {
-  "card": {
-    "missing_entity": "Please configure a media_player entity",
-    "entity_not_found": "Entity not found",
-    "aria_label": "Media wave visualizer",
-    "idle": "Idle",
-    "tts": "Speaking (TTS)",
-    "media": "Playing media"
-  },
-  "editor": {
-    "entity": "Media player entity",
-    "mode": "Wave mode",
-    "media_style": "Media playback style",
-    "idle_behavior": "Idle appearance",
-    "tts_entity": "TTS helper entity (optional)",
-    "tts_keywords": "Custom TTS keywords (comma-separated)",
-    "show_tts_subtitle": "Show TTS subtitle",
-    "tts_subtitle_entity": "TTS subtitle entity (optional)",
-    "tts_subtitle_attribute": "TTS subtitle attribute (optional)",
-    "media_color": "Media wave color (CSS)",
-    "volume_reactive": "Scale amplitude with volume",
-    "transparent": "Transparent background (no border)",
-    "fps_limit": "Frame rate limit (wallpanel eco)",
-    "tap_action": "Tap action",
-    "options": {
-      "mode": {
-        "auto": "Auto (TTS voice vs Media)",
-        "tts": "Always TTS voice wave",
-        "media": "Always media wave"
-      },
-      "media_style": {
-        "sine": "Classic sine wave",
-        "harmonic": "Harmonic flow",
-        "bars": "Minimalist bars",
-        "pulse": "Rhythmic pulse"
-      },
-      "idle_behavior": {
-        "flat": "Flat subtle line",
-        "dim": "Dimmed thin line",
-        "hidden": "Hidden (OLED burn-in safe)"
-      },
-      "fps_limit": {
-        "60": "60 FPS (Smooth)",
-        "30": "30 FPS (Eco for wallpanels)"
-      },
-      "tap_action": {
-        "more-info": "Open entity details",
-        "play-pause": "Play / Pause",
-        "stop": "Stop playback",
-        "none": "None"
-      }
-    }
-  }
+    "card":  {
+                 "missing_entity":  "Please configure a media_player entity",
+                 "entity_not_found":  "Entity not found",
+                 "aria_label":  "Media wave visualizer",
+                 "idle":  "Idle",
+                 "tts":  "Speaking (TTS)",
+                 "media":  "Playing media"
+             },
+    "editor":  {
+                   "entity":  "Media player entity",
+                   "mode":  "Wave mode",
+                   "media_style":  "Media playback style",
+                   "idle_behavior":  "Idle appearance",
+                   "tts_entity":  "TTS helper entity (optional)",
+                   "tts_keywords":  "Custom TTS keywords (comma-separated)",
+                   "show_tts_subtitle":  "Show TTS subtitle",
+                   "tts_subtitle_entity":  "TTS subtitle entity (optional)",
+                   "tts_subtitle_attribute":  "TTS subtitle attribute (optional)",
+                   "media_color":  "Media wave color (CSS)",
+                   "volume_reactive":  "Scale amplitude with volume",
+                   "transparent":  "Transparent background (no border)",
+                   "fps_limit":  "Frame rate limit (wallpanel eco)",
+                   "tap_action":  "Tap action",
+                   "options":  {
+                                   "mode":  {
+                                                "auto":  "Auto (TTS voice vs Media)",
+                                                "tts":  "Always TTS voice wave",
+                                                "media":  "Always media wave"
+                                            },
+                                   "media_style":  {
+                                                       "sine":  "Classic sine wave",
+                                                       "harmonic":  "Harmonic flow",
+                                                       "bars":  "Minimalist bars",
+                                                       "pulse":  "Rhythmic pulse"
+                                                   },
+                                   "idle_behavior":  {
+                                                         "flat":  "Flat subtle line",
+                                                         "dim":  "Dimmed thin line",
+                                                         "hidden":  "Hidden (OLED burn-in safe)"
+                                                     },
+                                   "fps_limit":  {
+                                                     "60":  "60 FPS (Smooth)",
+                                                     "30":  "30 FPS (Eco for wallpanels)"
+                                                 },
+                                   "tap_action":  {
+                                                      "more-info":  "Open entity details",
+                                                      "play-pause":  "Play / Pause",
+                                                      "stop":  "Stop playback",
+                                                      "none":  "None"
+                                                  }
+                               },
+                   "double_tap_action":  "Double tap action",
+                   "hold_action":  "Hold action"
+               }
 }

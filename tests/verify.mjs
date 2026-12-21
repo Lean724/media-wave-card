@@ -78,7 +78,42 @@ const bundleText = distBuf.toString('utf8');
 assert.ok(bundleText.includes('media-wave-card'), 'Bundle missing media-wave-card registration');
 assert.ok(bundleText.includes('media-wave-card-editor'), 'Bundle missing media-wave-card-editor registration');
 assert.ok(bundleText.includes('getGridOptions'), 'Bundle missing getGridOptions');
+assert.ok(bundleText.includes('hass-action'), 'Bundle missing hass-action dispatch');
+assert.ok(bundleText.includes('ui_action'), 'Bundle missing ui_action selector');
 console.log(`✓ Bundles verified (${distBuf.length} bytes, byte-identical, custom elements present).`);
+
+// 3b. Verify action-gesture-controller helpers (hasAnyAction + legacy tap_action normalization)
+const actionTsPath = path.join(rootDir, 'src', 'action-gesture-controller.ts');
+const actionCompiled = ts.transpileModule(fs.readFileSync(actionTsPath, 'utf8'), {
+  compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2021 }
+});
+const tmpActionFile = path.join(os.tmpdir(), `media-wave-actions-${Date.now()}.mjs`);
+fs.writeFileSync(tmpActionFile, actionCompiled.outputText, 'utf8');
+try {
+  const { hasAnyAction, normalizeLegacyTapAction } = await import(pathToFileURL(tmpActionFile).href);
+  assert.equal(hasAnyAction({ tap_action: { action: 'none' }, double_tap_action: { action: 'none' }, hold_action: { action: 'none' } }), false);
+  assert.equal(hasAnyAction({ tap_action: { action: 'more-info' } }), true);
+  assert.equal(hasAnyAction({ hold_action: { action: 'toggle' } }), true);
+  assert.deepEqual(normalizeLegacyTapAction('none', 'media_player.salon'), { action: 'none' });
+  assert.deepEqual(normalizeLegacyTapAction('more-info', 'media_player.salon'), { action: 'more-info' });
+  assert.deepEqual(normalizeLegacyTapAction('play-pause', 'media_player.salon'), {
+    action: 'perform-action',
+    perform_action: 'media_player.media_play_pause',
+    target: { entity_id: 'media_player.salon' }
+  });
+  assert.deepEqual(normalizeLegacyTapAction('stop', 'media_player.salon'), {
+    action: 'perform-action',
+    perform_action: 'media_player.media_stop',
+    target: { entity_id: 'media_player.salon' }
+  });
+  assert.deepEqual(normalizeLegacyTapAction({ action: 'navigate', navigation_path: '/lovelace/0' }), {
+    action: 'navigate',
+    navigation_path: '/lovelace/0'
+  });
+  console.log('✓ ActionGestureController helpers & legacy tap_action normalization verified.');
+} finally {
+  if (fs.existsSync(tmpActionFile)) fs.unlinkSync(tmpActionFile);
+}
 
 // 4. Verify core detection & subtitle logic from src/detection.ts
 const detectionTsPath = path.join(rootDir, 'src', 'detection.ts');

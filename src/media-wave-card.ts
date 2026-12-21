@@ -7,9 +7,17 @@ import {
   LovelaceGridOptions,
   MediaWaveCardConfig,
   MediaWaveStyle,
-  PlaybackKind,
-  TapActionMode
+  PlaybackKind
 } from './types';
+import {
+  ActionGestureController,
+  ActionTargetConfig,
+  ActionTrigger,
+  fireHassAction,
+  hasAction,
+  hasAnyAction,
+  normalizeLegacyTapAction
+} from './action-gesture-controller';
 import { detectPlaybackKind, getTtsSubtitle, getVolumeFactor } from './detection';
 import { RenderOptions, WaveRenderer } from './wave-renderer';
 import { localize } from './localize/localize';
@@ -43,6 +51,7 @@ export class MediaWaveCard extends LitElement {
   private _isDocVisible = typeof document !== 'undefined' ? !document.hidden : true;
   private _cachedMediaColor = '#03a9f4';
   private _cachedIdleColor = '#888888';
+  private _gestures = new ActionGestureController();
 
   public static styles = css`
     :host {
@@ -149,7 +158,9 @@ export class MediaWaveCard extends LitElement {
       volume_reactive: true,
       transparent: false,
       fps_limit: 60,
-      tap_action: 'more-info'
+      tap_action: { action: 'more-info' },
+      double_tap_action: { action: 'none' },
+      hold_action: { action: 'none' }
     };
   }
 
@@ -158,6 +169,8 @@ export class MediaWaveCard extends LitElement {
       throw new Error('Invalid configuration');
     }
 
+    const tapAction = normalizeLegacyTapAction(config.tap_action, config.entity);
+
     this._config = {
       mode: 'auto',
       media_style: 'sine',
@@ -165,8 +178,10 @@ export class MediaWaveCard extends LitElement {
       volume_reactive: true,
       transparent: false,
       fps_limit: 60,
-      tap_action: 'more-info',
-      ...config
+      double_tap_action: { action: 'none' },
+      hold_action: { action: 'none' },
+      ...config,
+      tap_action: tapAction
     };
   }
 
@@ -228,6 +243,7 @@ export class MediaWaveCard extends LitElement {
     }
 
     this._renderer = undefined;
+    this._gestures.destroy();
   }
 
   protected updated(changedProps: PropertyValues): void {
@@ -402,40 +418,56 @@ export class MediaWaveCard extends LitElement {
     }
   }
 
-  private _handleTap(): void {
-    if (!this._config?.entity || !this.hass) return;
-    const action: TapActionMode = this._config.tap_action || 'more-info';
-
-    switch (action) {
-      case 'none':
-        return;
-      case 'play-pause':
-        this.hass.callService('media_player', 'media_play_pause', {
-          entity_id: this._config.entity
-        });
-        break;
-      case 'stop':
-        this.hass.callService('media_player', 'media_stop', {
-          entity_id: this._config.entity
-        });
-        break;
-      case 'more-info':
-      default: {
-        const ev = new CustomEvent('hass-more-info', {
-          bubbles: true,
-          composed: true,
-          detail: { entityId: this._config.entity }
-        });
-        this.dispatchEvent(ev);
-        break;
-      }
+  private _getActionConfig(): ActionTargetConfig {
+    if (!this._config) {
+      return {
+        tap_action: { action: 'none' },
+        double_tap_action: { action: 'none' },
+        hold_action: { action: 'none' }
+      };
     }
+    return {
+      entity: this._config.entity,
+      tap_action: normalizeLegacyTapAction(this._config.tap_action, this._config.entity),
+      double_tap_action: this._config.double_tap_action ?? { action: 'none' },
+      hold_action: this._config.hold_action ?? { action: 'none' }
+    };
   }
 
+  private _dispatchAction = (action: ActionTrigger): void => {
+    fireHassAction(this, this._getActionConfig(), action);
+  };
+
+  private _handlePointerDown = (ev: PointerEvent): void => {
+    const cfg = this._getActionConfig();
+    if (!hasAnyAction(cfg)) return;
+    this._gestures.handlePointerDown(ev, 'card', cfg, this._dispatchAction);
+  };
+
+  private _handlePointerMove = (ev: PointerEvent): void => {
+    this._gestures.handlePointerMove(ev, 'card');
+  };
+
+  private _handlePointerUp = (ev: PointerEvent): void => {
+    const cfg = this._getActionConfig();
+    if (!hasAnyAction(cfg)) return;
+    this._gestures.handlePointerUp(ev, 'card', cfg, this._dispatchAction);
+  };
+
+  private _handlePointerCancel = (): void => {
+    this._gestures.handlePointerCancel('card');
+  };
+
+  private _handleContextMenu = (ev: Event): void => {
+    this._gestures.handleContextMenu(ev, 'card', this._getActionConfig());
+  };
+
   private _handleKeyDown(ev: KeyboardEvent): void {
+    const cfg = this._getActionConfig();
+    if (!hasAction(cfg.tap_action)) return;
     if (ev.key === 'Enter' || ev.key === ' ') {
       ev.preventDefault();
-      this._handleTap();
+      this._dispatchAction('tap');
     }
   }
 
@@ -461,8 +493,7 @@ export class MediaWaveCard extends LitElement {
 
     const kind = detectPlaybackKind(this.hass, this._config);
     const subtitle = kind === 'tts' && !this._isNarrow ? getTtsSubtitle(this.hass, this._config) : null;
-    const tapAction: TapActionMode = this._config.tap_action || 'more-info';
-    const isInteractive = tapAction !== 'none';
+    const isInteractive = hasAnyAction(this._getActionConfig());
     const stateLabel = this._t(`card.${kind}`);
     const cardClasses = [
       this._config.transparent ? 'transparent' : '',
@@ -477,7 +508,11 @@ export class MediaWaveCard extends LitElement {
         role=${isInteractive ? 'button' : 'img'}
         tabindex=${isInteractive ? '0' : '-1'}
         aria-label="${this._t('card.aria_label')} - ${stateLabel}"
-        @click=${isInteractive ? this._handleTap : undefined}
+        @pointerdown=${isInteractive ? this._handlePointerDown : undefined}
+        @pointermove=${isInteractive ? this._handlePointerMove : undefined}
+        @pointerup=${isInteractive ? this._handlePointerUp : undefined}
+        @pointercancel=${isInteractive ? this._handlePointerCancel : undefined}
+        @contextmenu=${isInteractive ? this._handleContextMenu : undefined}
         @keydown=${isInteractive ? this._handleKeyDown : undefined}
       >
         <div class="wave-stage">

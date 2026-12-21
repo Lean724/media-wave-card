@@ -1,3 +1,7 @@
+import type { ActionConfig } from './action-gesture-controller';
+
+export type { ActionConfig };
+
 export interface HassEntity {
   entity_id: string;
   state: string;
@@ -45,7 +49,9 @@ export interface MediaWaveCardConfig {
   volume_reactive?: boolean;
   transparent?: boolean;
   fps_limit?: FpsLimit | string;
-  tap_action?: TapActionMode;
+  tap_action?: ActionConfig | TapActionMode;
+  double_tap_action?: ActionConfig;
+  hold_action?: ActionConfig;
 }
 
 export interface LovelaceGridOptions {

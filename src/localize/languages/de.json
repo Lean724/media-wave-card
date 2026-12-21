@@ -1,54 +1,56 @@
 {
-  "card": {
-    "missing_entity": "Bitte eine media_player-Entität konfigurieren",
-    "entity_not_found": "Entität nicht gefunden",
-    "aria_label": "Medien-Wellenvisualisierung",
-    "idle": "Inaktiv",
-    "tts": "Spricht (TTS)",
-    "media": "Medienwiedergabe"
-  },
-  "editor": {
-    "entity": "Mediaplayer-Entität",
-    "mode": "Wellenmodus",
-    "media_style": "Medienwiedergabe-Stil",
-    "idle_behavior": "Darstellung im Leerlauf",
-    "tts_entity": "TTS-Hilfsentität (optional)",
-    "tts_keywords": "Eigene TTS-Schlüsselwörter (kommagetrennt)",
-    "show_tts_subtitle": "TTS-Untertitel anzeigen",
-    "tts_subtitle_entity": "TTS-Untertitel-Entität (optional)",
-    "tts_subtitle_attribute": "TTS-Untertitel-Attribut (optional)",
-    "media_color": "Medien-Wellenfarbe (CSS)",
-    "volume_reactive": "Amplitude an Lautstärke anpassen",
-    "transparent": "Transparenter Hintergrund (ohne Rahmen)",
-    "fps_limit": "Bildratenlimit (Wallpanel-Eco)",
-    "tap_action": "Tipp-Aktion",
-    "options": {
-      "mode": {
-        "auto": "Automatisch (TTS-Sprache vs. Medien)",
-        "tts": "Immer TTS-Sprachwelle",
-        "media": "Immer Medienwelle"
-      },
-      "media_style": {
-        "sine": "Klassische Sinuswelle",
-        "harmonic": "Harmonischer Fluss",
-        "bars": "Minimalistische Balken",
-        "pulse": "Rhythmischer Impuls"
-      },
-      "idle_behavior": {
-        "flat": "Dezente flache Linie",
-        "dim": "Abgedimmte dünne Linie",
-        "hidden": "Ausgeblendet (OLED-Einbrennschutz)"
-      },
-      "fps_limit": {
-        "60": "60 FPS (Flüssig)",
-        "30": "30 FPS (Eco für Wallpanels)"
-      },
-      "tap_action": {
-        "more-info": "Entitätsdetails öffnen",
-        "play-pause": "Wiedergabe / Pause",
-        "stop": "Wiedergabe stoppen",
-        "none": "Keine"
-      }
-    }
-  }
+    "card":  {
+                 "missing_entity":  "Bitte eine media_player-Entität konfigurieren",
+                 "entity_not_found":  "Entität nicht gefunden",
+                 "aria_label":  "Medien-Wellenvisualisierung",
+                 "idle":  "Inaktiv",
+                 "tts":  "Spricht (TTS)",
+                 "media":  "Medienwiedergabe"
+             },
+    "editor":  {
+                   "entity":  "Mediaplayer-Entität",
+                   "mode":  "Wellenmodus",
+                   "media_style":  "Medienwiedergabe-Stil",
+                   "idle_behavior":  "Darstellung im Leerlauf",
+                   "tts_entity":  "TTS-Hilfsentität (optional)",
+                   "tts_keywords":  "Eigene TTS-Schlüsselwörter (kommagetrennt)",
+                   "show_tts_subtitle":  "TTS-Untertitel anzeigen",
+                   "tts_subtitle_entity":  "TTS-Untertitel-Entität (optional)",
+                   "tts_subtitle_attribute":  "TTS-Untertitel-Attribut (optional)",
+                   "media_color":  "Medien-Wellenfarbe (CSS)",
+                   "volume_reactive":  "Amplitude an Lautstärke anpassen",
+                   "transparent":  "Transparenter Hintergrund (ohne Rahmen)",
+                   "fps_limit":  "Bildratenlimit (Wallpanel-Eco)",
+                   "tap_action":  "Tipp-Aktion",
+                   "options":  {
+                                   "mode":  {
+                                                "auto":  "Automatisch (TTS-Sprache vs. Medien)",
+                                                "tts":  "Immer TTS-Sprachwelle",
+                                                "media":  "Immer Medienwelle"
+                                            },
+                                   "media_style":  {
+                                                       "sine":  "Klassische Sinuswelle",
+                                                       "harmonic":  "Harmonischer Fluss",
+                                                       "bars":  "Minimalistische Balken",
+                                                       "pulse":  "Rhythmischer Impuls"
+                                                   },
+                                   "idle_behavior":  {
+                                                         "flat":  "Dezente flache Linie",
+                                                         "dim":  "Abgedimmte dünne Linie",
+                                                         "hidden":  "Ausgeblendet (OLED-Einbrennschutz)"
+                                                     },
+                                   "fps_limit":  {
+                                                     "60":  "60 FPS (Flüssig)",
+                                                     "30":  "30 FPS (Eco für Wallpanels)"
+                                                 },
+                                   "tap_action":  {
+                                                      "more-info":  "Entitätsdetails öffnen",
+                                                      "play-pause":  "Wiedergabe / Pause",
+                                                      "stop":  "Wiedergabe stoppen",
+                                                      "none":  "Keine"
+                                                  }
+                               },
+                   "double_tap_action":  "Doppeltipp-Aktion",
+                   "hold_action":  "Gedrückthalten-Aktion"
+               }
 }
